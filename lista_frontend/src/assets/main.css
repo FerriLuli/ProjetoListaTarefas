@@ -1,0 +1,285 @@
+/* Estilos base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Corpo da página */
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f7f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Root do Vue */
+#app {
+  width: 100%;
+  height: 80%;
+  display: flex;            
+  justify-content: center;   
+  padding: 40px 0;           
+  box-sizing: border-box;
+}
+
+/* Layout principal da aplicação */
+#app-container {
+  width: 95%;                
+  max-width: 5000px;         
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Cabeçalho e título */
+header {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+header h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+/* Abas de navegação */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+nav button {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #333;
+  border: 1px solid #ddd;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+  font-weight: 500;
+}
+nav button:hover {
+  background-color: #e9e9e9;
+}
+nav button.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* Container das telas */
+.view-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Formulário de adição */
+.add-form {
+  display: flex;
+  gap: 10px;
+}
+.add-form input[type="text"],
+.add-form select {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.add-form input[type="text"] {
+  flex-grow: 3;
+}
+.add-form select {
+  flex-grow: 1;
+}
+.add-form button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.add-form button:hover {
+  background-color: #218838;
+}
+
+/* Listas e itens */
+.task-list, .category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #fdfdfd;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+}
+.category-name {
+  font-weight: 500;
+}
+
+/* Botões de ação */
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.actions button {
+  padding: 6px 12px;
+  font-size: 14px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+.actions button:hover {
+    opacity: 0.8;
+}
+.actions .btn-edit, .actions .btn-save { background-color: #007bff; }
+.actions .btn-delete { background-color: #dc3545; }
+.actions .btn-cancel { background-color: #6c757d; }
+
+/*  Estilo para o botão de excluir quando está desabilitado */
+.actions .btn-delete:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/*  Mensagem de lista vazia */
+.empty-state {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+  background-color: #fafafa;
+  border-radius: 6px;
+  border: 1px dashed #ddd;
+}
+
+/* Estilos Tarefas */
+
+/* Item individual da Lista de Tarefas */
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  background-color: #fff;
+  transition: all 0.2s ease-in-out;
+  border-left: 5px solid #007bff;
+}
+.task-item:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.task-item.concluida {
+  border-left-color: #28a745;
+  background-color: #f8f9fa;
+}
+.task-item.concluida .task-description {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+/* Conteúdo dentro do item de Tarefa */
+.task-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.task-description {
+  word-wrap: break-word;
+  font-weight: 600;
+  font-size: 1.1em;
+  color: #343a40;
+}
+.task-category {
+  background-color: #eef4ff;
+  color: #4c6ef5;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.task-meta {
+  font-size: 0.85em;
+  color: #6c757d;
+  display: flex;
+  gap: 15px;
+}
+.meta-conclusao {
+  color: #28a745;
+  font-weight: 500;
+}
+
+/* Ações e status da Tarefa */
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 15px;
+}
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.8em;
+  font-weight: bold;
+  color: white;
+  min-width: 80px;
+  text-align: center;
+}
+.status-aberta { background-color: #007bff; }
+.status-concluida { background-color: #28a745; }
+.task-actions button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.2em;
+  padding: 5px;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+.task-actions button:hover {
+  background-color: #f1f1f1;
+}
+.task-actions .btn-edit { color: #007bff; }
+.task-actions .btn-save { color: #28a745; }
+.task-actions .btn-cancel { color: #6c757d; }
+.task-actions .btn-conclude { color: #28a745; }
+.task-actions .btn-delete { color: #dc3545; }
+.edit-input {
+  padding: 8px;
+  font-size: 1.1em;
+  border: 1px solid #007bff;
+  border-radius: 4px;
+  width: 100%;
+}

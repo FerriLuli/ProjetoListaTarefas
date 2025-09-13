@@ -1,0 +1,6 @@
+@lista_backend_HostAddress = http://localhost:5172
+
+GET {{lista_backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
